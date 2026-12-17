@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Motion Pack</title>
+    <style>
+      @font-face { font-family: "Pack Sans"; src: url("sans.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Pack Serif"; src: url("serif-italic.ttf"); font-weight: 100 900; font-style: italic; font-variation-settings: "WONK" 0, "SOFT" 50; }
+      body { margin: 0; background: #f6f6fb; font: 500 16px/1.4 "Pack Sans", system-ui, sans-serif; color: #1f1b18; }
+      .bar, #fields { display: none; gap: 14px; align-items: center; justify-content: center; padding: 14px; flex-wrap: wrap; }
+      .hand .bar, .hand #fields { display: flex; }
+      .hand canvas { display: block; width: min(96vw, 1200px); margin: 18px auto 0; border-radius: 18px; box-shadow: 0 20px 60px rgba(60, 80, 180, 0.18); background: #fff; }
+      label { display: flex; gap: 8px; align-items: center; } button, input, select { font: inherit; padding: 9px 16px; border-radius: 14px; border: 1px solid #d9dbea; background: #fff; }
+      button { cursor: pointer; border-radius: 999px; } #save { background: #1f1b18; color: #fff; border-color: #1f1b18; }
+    </style>
+  </head>
+  <body>
+    <canvas width="960" height="540"></canvas>
+    <div id="fields"></div>
+    <div class="bar"><button id="play">Play</button><button id="save">Save video</button><span id="say"></span></div>
+    <script src="scene.js"></script>
+  </body>
+</html>

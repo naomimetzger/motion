@@ -1,0 +1,13 @@
+{
+  "name": "motion",
+  "owner": {
+    "name": "Naomi Metzger"
+  },
+  "plugins": [
+    {
+      "name": "motion",
+      "source": "./",
+      "description": "Turn any link or screenshot into a smooth screen recording."
+    }
+  ]
+}

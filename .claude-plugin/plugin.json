@@ -1,0 +1,11 @@
+{
+  "name": "motion",
+  "version": "1.0.0",
+  "description": "Turn any link or screenshot into a smooth screen recording.",
+  "author": {
+    "name": "Naomi Metzger",
+    "url": "https://naomimetzger.com"
+  },
+  "homepage": "https://github.com/naomimetzger/motion",
+  "license": "MIT"
+}
