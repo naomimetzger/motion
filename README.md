@@ -2,29 +2,39 @@
 
 <p align="center"><b>Turn any link or screenshot into a smooth screen recording.</b><br>Motion graphics skills for AI — clean animations for tutorials, explainers, launches, and YouTube.</p>
 
-<p align="center"><img src="examples/hero.webp" width="900" alt="A pink marker runs across Our Eyes Aren't Real in Jaden's tweet. Then a website scrolls, a recipe opens and the Copy prompt button is clicked"></p>
+<p align="center"><img src="examples/hero.webp" width="900" alt="A yellow marker runs across 20% more productive since 2022 in a post from Anthropic. Then the Pricing link on Stripe is clicked and the pricing page opens"></p>
 
 ## Install
 
-```sh
-npx skills add naomimetzger/motion -g
-```
-
-Or paste this into your AI:
+Paste this into Claude Code, Codex or any AI that can use your computer:
 
 ```text
-Install the skill from https://github.com/naomimetzger/motion, then tell me how to use it in three lines.
+Install the skill from https://github.com/naomimetzger/motion, check my computer has what it needs, then tell me how to use it in three lines.
 ```
+
+**That's it. You don't need to know any code.** The skill needs two free things: Google Chrome, and Node, a small program that runs it. Your AI checks for both. If Node isn't there, it asks, then adds a copy just for this skill. No password, and nothing else on your computer changes.
 
 <details>
 <summary>Other ways</summary>
 
+- **One line in a terminal** (only if you already have Node): `npx skills add naomimetzger/motion -g`
 - **Claude Code plugin:** `/plugin marketplace add naomimetzger/motion`, then `/plugin install motion@motion`
 - **By hand:** copy the folder `skills/animate-screenshot` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex)
 
 </details>
 
-You need [Node](https://nodejs.org) 22 or newer and Google Chrome (or Edge). No accounts, no API keys, no video editor. It all runs on your computer.
+<details>
+<summary>For AI agents: read this before you install</summary>
+
+1. Copy the folder `skills/animate-screenshot` into the person's skills folder: `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Do not use `npx`: it fails when Node is missing.
+2. Run `bash <that folder>/scripts/setup.sh`, or `setup.ps1` in PowerShell on Windows. It checks for Node 22 or newer and for Chrome or Edge, and changes nothing.
+3. If it says `NODE: MISSING`, tell the person in one plain sentence what Node is, ask if you can add it, and on their yes run it again with `--install`.
+4. If it says `CHROME: MISSING`, ask them to get Chrome from google.com/chrome.
+5. Only say it is ready when it prints `READY`.
+
+</details>
+
+No accounts, no API keys, no video editor. It all runs on your computer.
 
 ## Use it
 
@@ -39,7 +49,7 @@ It picks the best way to point. Or say which one you want:
 <table>
 <tr>
 <td width="33%" align="center"><img src="examples/blur.webp" alt="Everything blurs except 811K Views"><br><b>blur</b> the rest</td>
-<td width="33%" align="center"><img src="examples/highlight.webp" alt="A pink marker runs across Our Eyes Aren't Real"><br><b>highlight</b> the words</td>
+<td width="33%" align="center"><img src="examples/highlight.webp" alt="A yellow marker runs across 20% more productive since 2022"><br><b>highlight</b> the words</td>
 <td width="33%" align="center"><img src="examples/lift.webp" alt="A headline rises off the page"><br><b>lift</b> it off the page</td>
 </tr>
 </table>
@@ -71,7 +81,7 @@ More to try:
 </tr>
 </table>
 
-Things people read stay **flat**. Launches and landing pages get a gentle **3D** angle. Say "flat" or "3d" to choose.
+Things people read stay **flat**. Launches and landing pages get a gentle **3D** angle. Say "flat", "3d" or "start in 3D, then go flat" to choose.
 
 You get a normal MP4 in full HD, ready for your editor.
 

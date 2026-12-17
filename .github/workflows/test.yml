@@ -10,3 +10,19 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node test/run.mjs
+  no-node:      # a computer without Node: the skill sets itself up, then makes a video with its own copy
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, windows-latest, ubuntu-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env: { ANIMATE_SCREENSHOT_ONLY_OWN_NODE: "1" }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: It says Node is missing
+        run: if bash skills/animate-screenshot/scripts/setup.sh | tee out.txt; then exit 1; fi; grep -q "NODE. MISSING" out.txt
+      - name: It sets itself up
+        run: bash skills/animate-screenshot/scripts/setup.sh --install | tee out.txt; grep -q READY out.txt
+      - name: It makes a video with its own Node
+        run: |
+          n="$(sed -n 's/^NODE: //p' out.txt | tr -d '\r')"; echo "using $n"
+          "$n" skills/animate-screenshot/scripts/make.mjs examples/lift.webp --mode 3d --draft --out own.mp4; ls -la own.mp4
