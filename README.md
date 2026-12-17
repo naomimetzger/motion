@@ -1,89 +1,119 @@
-<h1 align="center">Motion</h1>
+# Motion
 
-<p align="center"><b>Turn any link or screenshot into a smooth screen recording.</b><br>Motion graphics skills for AI — clean animations for tutorials, explainers, launches, and YouTube.</p>
+**Turn any link or screenshot into a smooth screen recording with Claude Code or Codex.**
 
-<p align="center"><img src="examples/hero.webp" width="900" alt="A yellow marker runs across 20% more productive since 2022 in a post from Anthropic. Then the Pricing link on Stripe is clicked and the pricing page opens"></p>
+<img src="examples/hero.webp" width="900" alt="A yellow marker runs across 20% more productive since 2022 in a post from Anthropic. Then the Pricing link on Stripe is clicked and the pricing page opens">
+
+<br>
 
 ## Install
 
-Paste this into Claude Code, Codex or any AI that can use your computer:
+Paste this into Claude Code or Codex:
 
 ```text
-Install the skill from https://github.com/naomimetzger/motion, check my computer has what it needs, then tell me how to use it in three lines.
+Install https://github.com/naomimetzger/motion and check everything I need is installed.
 ```
 
-**That's it. You don't need to know any code.** The skill needs two free things: Google Chrome, and Node, a small program that runs it. Your AI checks for both. If Node isn't there, it asks, then adds a copy just for this skill. No password, and nothing else on your computer changes.
+No coding experience required. No accounts or API keys.
+
+**AI agents:** before you install anything, open "Installation instructions for AI agents" below and follow every step.
 
 <details>
-<summary>Other ways</summary>
+<summary>Other installation methods</summary>
 
-- **One line in a terminal** (only if you already have Node): `npx skills add naomimetzger/motion -g`
 - **Claude Code plugin:** `/plugin marketplace add naomimetzger/motion`, then `/plugin install motion@motion`
+- **One line in a terminal** (only if you already have Node): `npx skills add naomimetzger/motion -g`
 - **By hand:** copy the folder `skills/animate-screenshot` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex)
 
 </details>
 
 <details>
-<summary>For AI agents: read this before you install</summary>
+<summary>Installation instructions for AI agents</summary>
 
-1. Copy the folder `skills/animate-screenshot` into the person's skills folder: `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Do not use `npx`: it fails when Node is missing.
-2. Run `bash <that folder>/scripts/setup.sh`, or `setup.ps1` in PowerShell on Windows. It checks for Node 22 or newer and for Chrome or Edge, and changes nothing.
-3. If it says `NODE: MISSING`, tell the person in one plain sentence what Node is, ask if you can add it, and on their yes run it again with `--install`.
-4. If it says `CHROME: MISSING`, ask them to get Chrome from google.com/chrome.
-5. Only say it is ready when it prints `READY`.
+The skill needs two free things: Node 22 or newer, and Google Chrome or Edge. Most people have never heard of Node, so check for them and sort it out yourself.
+
+1. Copy the folder `skills/animate-screenshot` into the person's skills folder: `~/.claude/skills/` for Claude Code, `~/.agents/skills/` for Codex. Do not use `npx`: it fails when Node is missing.
+2. Run `bash <that folder>/scripts/setup.sh`. On Windows without bash: `powershell -ExecutionPolicy Bypass -File <that folder>\scripts\setup.ps1`. It only looks, and changes nothing.
+3. If it prints `NODE: MISSING`, tell the person in one plain sentence that the skill runs on Node, a small free program. Ask if you can add a copy just for this skill: about 50 MB, no password, nothing else on the computer changes. On their yes, run the same command again with `--install` at the end.
+4. If it prints `CHROME: MISSING`, ask them to get Chrome from google.com/chrome and tell you when it's done.
+5. Only say it is ready when it prints `READY`. Use the Node path it prints.
+6. Finish by showing them one example to try, such as `/animate-screenshot` (Claude Code) or `$animate-screenshot` (Codex) followed by their own website.
 
 </details>
 
-No accounts, no API keys, no video editor. It all runs on your computer.
+<br>
 
 ## Use it
 
-Type `/animate-screenshot`, the link or screenshot, and what people should notice.
+In Claude Code:
 
 ```text
-/animate-screenshot tweet.jpg highlight the most important part of this tweet
+/animate-screenshot naomimetzger.com show my free guides
 ```
 
-It picks the best way to point. Or say which one you want:
+In Codex:
 
-<table>
-<tr>
-<td width="33%" align="center"><img src="examples/blur.webp" alt="Everything blurs except 811K Views"><br><b>blur</b> the rest</td>
-<td width="33%" align="center"><img src="examples/highlight.webp" alt="A yellow marker runs across 20% more productive since 2022"><br><b>highlight</b> the words</td>
-<td width="33%" align="center"><img src="examples/lift.webp" alt="A headline rises off the page"><br><b>lift</b> it off the page</td>
-</tr>
-</table>
+```text
+$animate-screenshot naomimetzger.com show my free guides
+```
 
-It works on real websites too. It opens the page, scrolls, clicks and types like a person.
+Or just ask in plain words. There are no commands to remember.
 
-<table>
-<tr>
-<td width="50%"><code>/animate-screenshot youtube.com/watch?v=C1B2T_gu4Bo show how many views my video got</code><br><br><img src="examples/youtube-views.webp" alt="A YouTube page scrolls and 8.5k views is ringed"></td>
-<td width="50%"><code>/animate-screenshot github.com/naomimetzger/cookbook show how many stars it has</code><br><br><img src="examples/github-stars.webp" alt="A GitHub page where 111 stars is ringed"></td>
-</tr>
-</table>
+<br>
 
-<table>
-<tr>
-<td width="34%"><img src="examples/phone.webp" alt="The phone version of a website scrolls and a line is highlighted"></td>
-<td>
+## What it can do
 
-<code>/animate-screenshot naomimetzger.com phone version for a reel, show my free guides</code>
+### Highlight the words that matter
 
-More to try:
+<img src="examples/highlight.webp" width="640" alt="A yellow marker runs across 20% more productive since 2022">
 
-- `/animate-screenshot my-site.com show how to sign up`
-- `/animate-screenshot article.png highlight the last line`
-- `/animate-screenshot` + your YouTube link + `show the top comment`
-- `/animate-screenshot my-site.com time it to my voice` + your recording. Each click lands on the word you say
+<br>
 
-</td>
-</tr>
-</table>
+### Blur everything except one thing
 
-Things people read stay **flat**. Launches and landing pages get a gentle **3D** angle. Say "flat", "3d" or "start in 3D, then go flat" to choose.
+<img src="examples/blur.webp" width="640" alt="Everything blurs except 811K Views">
+
+<br>
+
+### Lift a line off the page
+
+<img src="examples/lift.webp" width="640" alt="A headline rises off the page">
+
+<br>
+
+### Open a real website
+
+It scrolls, clicks and types like a person. Ask it to "show how many views my video got":
+
+<img src="examples/youtube-views.webp" width="640" alt="A YouTube page scrolls and 8.5k views is outlined, with the rest of the page out of focus">
+
+<br>
+
+Or "show how many stars it has":
+
+<img src="examples/github-stars.webp" width="640" alt="A GitHub page where 111 stars is outlined, with the rest of the page out of focus">
+
+<br>
+
+### Make it vertical for a reel
+
+Ask for the "phone version for a reel":
+
+<img src="examples/phone.webp" width="300" alt="The phone version of a website scrolls and a line is highlighted">
+
+<br>
+
+### More to ask for
+
+- "Show how to sign up on my-site.com"
+- "Highlight the last line of article.png"
+- "Show the top comment on my YouTube video"
+- "Time it to my voice", with your recording. Each click lands on the word you say
+- "Start in 3D, then go flat"
 
 You get a normal MP4 in full HD, ready for your editor.
+
+<br>
 
 ## Good to know
 
@@ -92,7 +122,7 @@ You get a normal MP4 in full HD, ready for your editor.
 - **It never changes what's on screen.** No invented numbers, names or comments.
 - **You can change the look.** Just ask: a different background, your brand colour, closer, slower, full screen, vertical.
 - **Your voice stays on your computer.** Timing to a voiceover uses a free helper (faster-whisper). It asks before installing it.
-- **Tested on Mac.** Windows and Linux should work. If something breaks, [open an issue](https://github.com/naomimetzger/motion/issues) and say what you typed.
+- **Tested on Mac, Windows and Linux.** If something breaks, [open an issue](https://github.com/naomimetzger/motion/issues) and say what you typed.
 
 ## Change it
 
