@@ -132,6 +132,6 @@ Made something with it? [Open an issue](https://github.com/naomimetzger/motion/i
 
 ---
 
-Made by [Naomi Metzger](https://naomimetzger.com). For more skills like this, [join my newsletter](https://naomis-newsletter-66fd89.beehiiv.com/) or see [my free editing recipes](https://github.com/naomimetzger/cookbook).
+Made by [Naomi Metzger](https://naomimetzger.com). For more skills like this, [join my newsletter](https://naomimetzger.com/newsletter) or see [my free editing recipes](https://github.com/naomimetzger/cookbook).
 
 [MIT licence](LICENSE). Uses [three.js](https://threejs.org) (MIT), Instrument Sans and Fraunces (OFL).
