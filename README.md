@@ -41,6 +41,8 @@ The skill needs two free things: Node 22 or newer, and Google Chrome or Edge. Mo
 
 </details>
 
+If this saves you time, a ⭐ helps others find it.
+
 <br>
 
 ## Use it
